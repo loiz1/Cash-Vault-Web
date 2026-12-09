@@ -4,15 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#0e2622">
-    <meta name="description" content="AstroSeec crea plataformas digitales para negocios y aplicaciones móviles de juegos, bienestar, finanzas y productividad.">
-    <title>AstroSeec — Plataformas digitales a la medida de tu negocio</title>
+    <meta name="description" content="Voice es un CRM que conecta WhatsApp con agentes de IA para automatizar el proceso de un negocio: pedidos, compras, proveedores, rutas y pagos.">
+    <title>Voice · El CRM que automatiza tu negocio con WhatsApp e IA</title>
 
     <link rel="icon" type="image/jpeg" href="LOGO_ASTROSEEC.jpeg">
     <link rel="apple-touch-icon" href="LOGO_ASTROSEEC.jpeg">
     <link rel="preload" as="image" href="LOGO_ASTROSEEC.jpeg">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="AstroSeec — Plataformas digitales para negocios">
-    <meta property="og:description" content="Desarrollo personalizado de plataformas web, CRM, inventarios y apps para negocios.">
+    <meta property="og:title" content="Voice · CRM con WhatsApp e IA para tu negocio">
+    <meta property="og:description" content="Voice convierte los mensajes de WhatsApp en pedidos, compras, rutas y pagos. Seis módulos, dos formas de instalación.">
     <meta property="og:image" content="LOGO_ASTROSEEC.jpeg">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="LOGO_ASTROSEEC.jpeg">
@@ -61,14 +61,15 @@
         }
         .hero h1 {
             font-weight: 800;
-            font-size: clamp(2.7rem, 5.6vw, 4.9rem);
-            line-height: 1.02;
+            font-size: clamp(2.5rem, 5.2vw, 4.5rem);
+            line-height: 1.03;
             letter-spacing: -0.035em;
-            max-width: 13ch;
+            max-width: 15ch;
         }
+        .hero .eyebrow { color: var(--steel); }
         .lede {
             margin: 24px 0 34px;
-            max-width: 46ch;
+            max-width: 48ch;
             font-size: 18px;
             line-height: 1.6;
             color: var(--soft);
@@ -92,164 +93,61 @@
         .preview-status { color:#b9dfc8; font-size:12px; }
         .preview-panel { padding:22px; border-radius:18px; background:#f8faf8; color:#0e2622; }
         .preview-panel small { color:#61736d; font-size:12px; }
-        .preview-panel h2 { margin:7px 0 18px; font-size:23px; }
-        .preview-metrics { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
-        .preview-metric { padding:14px; border:1px solid #e5eae6; border-radius:13px; background:#fff; }
-        .preview-metric strong { display:block; margin-top:7px; font-size:22px; }
-        .preview-links { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:12px; }
-        .preview-links a { padding:12px 6px; border:1px solid rgba(241,236,225,.18); border-radius:12px; color:var(--paper); text-align:center; text-decoration:none; font-size:12px; }
+        .preview-panel h2 { margin:7px 0 16px; font-size:22px; }
+        .preview-flow { display:grid; gap:9px; }
+        .preview-step { display:flex; align-items:center; gap:11px; padding:11px 13px; border:1px solid #e5eae6; border-radius:13px; background:#fff; }
+        .preview-step b { display:grid; place-items:center; flex:none; width:24px; height:24px; border-radius:8px; background:#0e2622; color:#c8a24a; font-size:12px; font-weight:700; }
+        .preview-step span { font-size:13.5px; line-height:1.35; color:#33453f; }
+        .preview-links { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin-top:12px; }
+        .preview-links a { padding:12px 6px; border:1px solid rgba(241,236,225,.18); border-radius:12px; color:var(--paper); text-align:center; text-decoration:none; font-size:12.5px; }
         .preview-links a:hover { border-color:var(--brass); }
-        .solution-grid { margin-top:38px; }
-        .solution-card { display:flex; flex-direction:column; min-height:240px; }
-        .solution-card p { flex:1; }
-        .solution-card .btn { align-self:flex-start; margin-top:20px; }
-        .sync-note { margin-top:28px; padding:22px 26px; border:1px solid var(--line-dark); border-radius:20px; background:rgba(255,255,255,.45); color:var(--ink-soft); font-size:16px; line-height:1.65; }
-        .sync-note strong { color:var(--ink); }
-        .template-row { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:28px; }
-        .template-link { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:18px 20px; border:1px solid var(--line-dark); border-radius:16px; background:var(--card); text-decoration:none; font-weight:600; transition:transform .2s,border-color .2s; }
-        .template-link { color:var(--ink); }
-        .template-link:hover { transform:translateY(-2px); border-color:var(--brass); }
-        .template-link span { color:var(--ink-soft); font-size:13px; font-weight:500; }
 
-        /* ---- Pantalla de inicio del móvil ---- */
-        .phone-wrap { justify-self: center; }
-        .home-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 8px;
-            padding: 26px 12px 0;
-        }
-        .home-app {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 5px;
-            text-decoration: none;
-            color: var(--paper);
-            font-size: 10px;
-            font-weight: 500;
-            line-height: 1.25;
-            text-align: center;
-            animation: pop .6s cubic-bezier(.2, .9, .3, 1.2) both;
-            animation-delay: calc(var(--i) * 110ms + 300ms);
-        }
-        .home-app .app-tile {
-            width: 46px; height: 46px;
-            box-shadow: 0 8px 18px -8px rgba(0, 0, 0, 0.5);
-            transition: transform .2s;
-        }
-        .home-app:hover .app-tile { transform: translateY(-4px); }
-        @keyframes pop { from { opacity: 0; transform: translateY(14px) scale(.8); } to { opacity: 1; transform: none; } }
+        /* ---- Recorrido del proceso ---- */
+        .flow { display:grid; margin-top:32px; max-width:900px; }
+        .flow-step { display:grid; grid-template-columns:52px 1fr; gap:20px; padding:20px 0; border-top:1px solid var(--line-dark); }
+        .flow-step:last-child { border-bottom:1px solid var(--line-dark); }
+        .flow-num { display:grid; place-items:center; width:44px; height:44px; border:1px solid var(--brass); border-radius:50%; font-family:var(--display); font-weight:700; font-size:15px; color:var(--brass); }
+        .flow-step h3 { font-size:19px; font-weight:700; margin-bottom:5px; letter-spacing:-.02em; }
+        .flow-step p { max-width:68ch; font-size:16px; line-height:1.6; color:var(--ink-soft); }
 
-        /* ---- Listado de apps ---- */
-        .app-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-top:22px; }
-        .app-row {
-            display: grid;
-            grid-template-columns: 68px 1fr;
-            gap: 17px;
-            align-items: start;
-            min-height: 100%;
-            padding: 22px 0;
-            border: 0;
-        }
-        .app-list li { min-width:0; padding:0 22px; border:1px solid var(--line-dark); border-radius:18px; background:color-mix(in srgb,var(--tint) 22%,#fff 78%); }
-        .app-list li:last-child { border-bottom: 1px solid var(--line-dark); }
-        .app-row .app-tile {
-            width: 68px; height: 68px;
-            border: 1px solid rgba(20,38,33,.14);
-        }
-        .app-row h3 {
-            font-weight: 700;
-            font-size: 21px;
-            letter-spacing: -0.02em;
-            margin-bottom: 5px;
-        }
-        .app-kicker {
-            display: block;
-            margin-bottom: 6px;
-            font-size: 12.5px;
-            font-weight: 600;
-            letter-spacing: .12em;
-            text-transform: uppercase;
-            color: var(--brass);
-        }
-        .app-row p { font-size: 13px; line-height: 1.5; color: var(--ink-soft); max-width: 58ch; }
-        .app-row .app-kicker { font-size:10px; margin-bottom:4px; }
-        .app-row .actions { grid-column:2; margin-top:2px; }
-        .actions { display: flex; gap: 10px; flex-wrap: wrap; }
-        .apps-spotlight { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin-top:34px; }
-        .apps-feature { position:relative; display:flex; align-items:center; gap:20px; min-height:150px; padding:25px 54px 25px 25px; overflow:hidden; border:1px solid rgba(255,255,255,.12); border-radius:22px; color:var(--paper); text-decoration:none; transition:transform .22s,border-color .22s,box-shadow .22s; }
-        .apps-feature:hover { transform:translateY(-4px); border-color:var(--brass); box-shadow:0 16px 36px rgba(14,38,34,.16); }
-        .apps-feature-racing { background:radial-gradient(ellipse at 90% 0%,#77439a 0,transparent 55%),linear-gradient(125deg,#171625,#29203a); }
-        .apps-feature-impostor { background:radial-gradient(ellipse at 90% 0%,#a34b2b 0,transparent 55%),linear-gradient(125deg,#29150e,#56301f); }
-        .apps-feature>img { width:76px; height:76px; flex:0 0 76px; object-fit:cover; border-radius:19px; box-shadow:0 9px 23px #0005; }
-        .apps-feature-copy { display:grid; gap:5px; }
-        .apps-feature-copy .app-kicker { margin:0; color:#efc66d; font-size:10px; }
-        .apps-feature-copy strong { font-family:var(--display); font-size:clamp(1.25rem,2.5vw,1.8rem); letter-spacing:-.025em; }
-        .apps-feature-copy>span:last-child { color:#e1ddd5; font-size:13px; line-height:1.45; }
-        .apps-feature-arrow { position:absolute; right:22px; top:21px; color:#fff; font-size:1.3rem; }
+        /* ---- Módulos ---- */
+        .module-grid { margin-top:30px; display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:16px; }
+        .module-card h3 { font-size:19px; font-weight:700; margin-bottom:8px; letter-spacing:-.02em; }
+        .module-card p { font-size:15px; line-height:1.62; color:var(--ink-soft); }
+
+        /* ---- Infraestructura ---- */
+        .infra-grid { margin-top:30px; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+        .infra-card { padding:28px 26px; border:1px solid var(--line-dark); border-radius:var(--r-lg); background:var(--card); }
+        .infra-card .infra-kicker { display:block; margin-bottom:8px; font-size:12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--brass); }
+        .infra-card h3 { font-size:23px; font-weight:700; letter-spacing:-.02em; margin-bottom:8px; }
+        .infra-card p { font-size:15.5px; line-height:1.62; color:var(--ink-soft); }
+        .band-deep .infra-card { background: var(--vault-raise); border-color: var(--line-light); }
+        .band-deep .infra-card h3 { color: var(--paper); }
+        .band-deep .infra-card p { color: var(--soft); }
+
+        /* ---- Verticales ---- */
+        .vertical-grid { margin-top:28px; display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; }
+        .vertical-card { padding:24px 22px; border:1px solid var(--line-dark); border-radius:var(--r); background:color-mix(in srgb,var(--tint) 16%,#fff 84%); }
+        .vertical-card h3 { font-size:18px; font-weight:700; margin-bottom:7px; }
+        .vertical-card p { font-size:14.5px; line-height:1.6; color:var(--ink-soft); }
 
         /* ---- Nosotros ---- */
-        .about-grid {
-            display: grid;
-            grid-template-columns: 0.8fr 1.2fr;
-            gap: 48px;
-            align-items: start;
-        }
-        .about-side .logo-badge { margin-top: 34px; }
-        .about-text {
-            font-family: var(--display);
-            font-weight: 600;
-            font-size: clamp(1.4rem, 2.6vw, 2.1rem);
-            line-height: 1.3;
-            letter-spacing: -0.015em;
-        }
-        .about-more {
-            margin-top: 26px;
-            max-width: 62ch;
-            font-size: 17px;
-            line-height: 1.75;
-            color: var(--ink-soft);
-        }
-        .about-more + .about-more { margin-top: 18px; }
-        .values {
-            margin-top: 64px;
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 24px;
-        }
-        .values span {
-            display: block;
-            padding: 22px 0 0;
-            border-top: 1px solid var(--line-dark);
-            font-family: var(--display);
-            font-weight: 800;
-            font-size: clamp(1.8rem, 4vw, 3.2rem);
-            letter-spacing: -0.03em;
-        }
-        .values span:nth-child(2) { border-top-color: var(--brass); }
+        .about-grid { display:grid; grid-template-columns:0.7fr 1.3fr; gap:48px; align-items:start; }
+        .about-side .logo-badge { margin-top: 30px; }
+        .about-text { font-family:var(--display); font-weight:600; font-size:clamp(1.35rem,2.5vw,2rem); line-height:1.3; letter-spacing:-.015em; }
+        .about-more { margin-top:20px; max-width:64ch; font-size:16.5px; line-height:1.72; color:var(--ink-soft); }
 
-        @media (max-width: 900px) {
-            .hero-in { grid-template-columns: 1fr; gap: 56px; padding-top: 112px; }
+        code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92em; }
+        .card code, .note code { color: var(--ink); }
+        .band .card code, .band .note code { color: var(--brass-lit); }
+
+        @media (max-width: 960px) {
+            .hero-in { grid-template-columns: 1fr; gap: 52px; padding-top: 112px; }
             .rings { right: -55%; top: 62%; }
+            .infra-grid { grid-template-columns: 1fr; }
             .about-grid { grid-template-columns: 1fr; gap: 24px; }
-            .about-side .logo-badge { max-width: 190px; margin-top: 26px; }
+            .about-side .logo-badge { max-width: 190px; margin-top: 24px; }
             .platform-preview { justify-self:stretch; width:100%; }
-            .template-row { grid-template-columns:1fr; }
-        }
-        @media (max-width: 680px) {
-            .app-list { grid-template-columns:1fr; gap:10px; margin-top:15px; }
-            .app-list li { padding-inline:17px; border-radius:15px; }
-            .app-row { grid-template-columns:58px 1fr; gap:13px; align-items:start; padding-block:18px; }
-            .app-row .app-tile { width:58px; height:58px; }
-            .app-row .actions { grid-column:2; }
-            .app-row h3 { font-size: 21px; }
-            .apps-spotlight { grid-template-columns:1fr; gap:11px; margin-top:26px; }
-            .apps-feature { min-height:125px; padding:18px 48px 18px 18px; border-radius:17px; gap:15px; }
-            .apps-feature>img { width:62px; height:62px; flex-basis:62px; border-radius:15px; }
-            .apps-feature-copy>span:last-child { font-size:12px; }
-            .values { margin-top: 44px; grid-template-columns: 1fr; gap: 0; }
-            .hero-actions .btn { flex: 1 1 100%; }
         }
         @media (max-width: 760px) {
             .nav-in { gap: 8px; padding: 0 14px; }
@@ -257,24 +155,28 @@
             .nav-links::-webkit-scrollbar { display: none; }
             .nav-links a { padding: 9px 8px; font-size: 12.5px; }
         }
-        .business-home .rvz-nav-btn { display: none; }
+        @media (max-width: 680px) {
+            .flow-step { grid-template-columns: 40px 1fr; gap: 14px; }
+            .flow-num { width: 36px; height: 36px; font-size: 13px; }
+            .hero-actions .btn { flex: 1 1 100%; }
+        }
     </style>
     <script defer src="/_vercel/insights/script.js"></script>
     <meta name="google-site-verification" content="3AgqNUMNFEMQFWHNADAPRXRTiRzyWdpGQ23AVqAGW4A" />
 </head>
-<body class="business-home">
-    <a class="skip" href="#soluciones">Saltar al contenido</a>
+<body>
+    <a class="skip" href="#que-hace">Saltar al contenido</a>
 
     <header class="nav">
         <div class="nav-in">
-            <a class="brand" href="#inicio" aria-label="AstroSeec, inicio">
+            <a class="brand" href="index.html" aria-label="AstroSeec, inicio">
                 <span class="mark"><img src="LOGO_ASTROSEEC.jpeg" alt="" width="38" height="38"></span>
                 <span class="brand-name">AstroSeec</span>
             </a>
             <nav class="nav-links" aria-label="Principal">
-                <a href="#aplicaciones">Apps</a>
+                <a href="index.html" aria-current="page">Voice</a>
+                <a href="apps.html">Apps</a>
                 <a href="servicios.html">Otros Servicios</a>
-                <a href="#contacto">Contacto</a>
             </nav>
         </div>
     </header>
@@ -295,26 +197,29 @@
 
             <div class="hero-in">
                 <div>
-                    <h1>Plataformas digitales hechas para tu negocio</h1>
-                    <p class="lede">Desarrollamos sitios web, CRM y sistemas de inventario que se adaptan a tu forma de trabajar. Si lo necesitas, conectamos tus plataformas con una app móvil para que tu equipo las use desde cualquier lugar.</p>
+                    <p class="eyebrow">Voice · CRM con WhatsApp e IA</p>
+                    <h1>WhatsApp, el sistema operativo de tu negocio</h1>
+                    <p class="lede">Voice recibe los pedidos que llegan por WhatsApp, los organiza con un agente de IA y los lleva hasta la entrega y el pago. La misma estructura sirve para una frutería, un restaurante o un distribuidor.</p>
                     <div class="hero-actions">
-                        <a class="btn btn-brass" href="#soluciones">Explorar soluciones</a>
-                        <a class="btn btn-ghost" href="#aplicaciones">Descubrir nuestras apps <span aria-hidden="true">↘</span></a>
+                        <a class="btn btn-brass" href="#que-hace">Ver cómo funciona</a>
+                        <a class="btn btn-ghost" href="crm-demo.html">Ver Demo</a>
                         <button class="btn btn-ghost btn-form-open" type="button">Cuéntanos tu proyecto</button>
                     </div>
                 </div>
 
-                <div class="platform-preview" aria-label="Vista conceptual de una plataforma de negocio conectada a una aplicación">
+                <div class="platform-preview" aria-label="Vista conceptual del recorrido de un pedido en Voice">
                     <div class="preview-top"><span class="preview-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Vista de ejemplo</span><span class="preview-status">Datos ilustrativos</span></div>
                     <div class="preview-panel">
-                        <small>RESUMEN · ESTA SEMANA</small>
-                        <h2>Todo tu negocio, más claro</h2>
-                        <div class="preview-metrics">
-                            <div class="preview-metric"><small>Clientes activos</small><strong>128</strong></div>
-                            <div class="preview-metric"><small>Productos</small><strong>346</strong></div>
+                        <small>RECORRIDO DEL PEDIDO</small>
+                        <h2>Del mensaje a la entrega</h2>
+                        <div class="preview-flow">
+                            <div class="preview-step"><b>1</b><span>Llega el pedido por WhatsApp</span></div>
+                            <div class="preview-step"><b>2</b><span>El agente responde y toma el pedido</span></div>
+                            <div class="preview-step"><b>3</b><span>Se consolida la compra</span></div>
+                            <div class="preview-step"><b>4</b><span>Sale a los proveedores y a la ruta</span></div>
                         </div>
                     </div>
-                    <div class="preview-links"><a href="crm.html">CRM</a><a href="inventario.html">Inventario</a><a href="plataforma-web.html">Sitio web</a></div>
+                    <div class="preview-links"><a href="crm-demo.html">Ver la demo</a><a href="#modulos">Ver los módulos</a></div>
 
                         <div class="device-form" id="deviceForm" hidden>
                             <div class="df-head">
@@ -336,7 +241,7 @@
                                 </label>
                                 <label>
                                     <span>Mensaje</span>
-                                    <textarea name="mensaje" rows="4" placeholder="Cuéntanos qué proceso quieres mejorar…" required></textarea>
+                                    <textarea name="mensaje" rows="4" placeholder="Cuéntanos qué proceso quieres automatizar…" required></textarea>
                                 </label>
                                 <button class="btn btn-brass btn-sm df-send" type="submit">Enviar</button>
                                 <p class="df-note" hidden></p>
@@ -347,206 +252,179 @@
             </div>
         </section>
 
-        <section class="section" id="soluciones">
+        <section class="section" id="que-hace">
             <div class="wrap">
                 <div data-reveal>
-                    <p class="eyebrow">Desarrollo para empresas</p>
-                    <h2 class="title">Herramientas que encajan con tu operación</h2>
-                    <p class="subtitle">Partimos de tus procesos para crear una solución útil, clara y preparada para crecer contigo.</p>
+                    <p class="eyebrow">Qué hace</p>
+                    <h2 class="title">Del mensaje al pedido, al proveedor y a la ruta</h2>
+                    <p class="subtitle">Voice cubre el proceso completo, desde el mensaje hasta el pago.</p>
                 </div>
-                <div class="grid-cards solution-grid">
-                    <article class="card solution-card" data-reveal><span class="card-icon" aria-hidden="true">⌘</span><h3>Plataformas web</h3><p>Landing pages y sitios para presentar tu negocio, tus servicios y tus canales de contacto de forma profesional.</p><a class="btn btn-outline btn-sm" href="plataforma-web.html">Ver plantilla</a></article>
-                    <article class="card solution-card" data-reveal style="--d:80ms"><span class="card-icon" aria-hidden="true">◎</span><h3>CRM para negocios</h3><p>Centraliza clientes, conversaciones y oportunidades para que tu equipo pueda dar seguimiento con orden.</p><a class="btn btn-outline btn-sm" href="crm.html">Ver plantilla</a></article>
-                    <article class="card solution-card" data-reveal style="--d:160ms"><span class="card-icon" aria-hidden="true">▦</span><h3>Sistemas de inventario</h3><p>Consulta existencias, registra productos y controla movimientos desde un panel que se adapta a tu negocio.</p><a class="btn btn-outline btn-sm" href="inventario.html">Ver plantilla</a></article>
+
+                <div class="flow">
+                    <article class="flow-step" data-reveal>
+                        <span class="flow-num" aria-hidden="true">1</span>
+                        <div>
+                            <h3>Llega el mensaje</h3>
+                            <p>El cliente escribe por WhatsApp como siempre. El mensaje entra clasificado a la bandeja y asociado a su pedido.</p>
+                        </div>
+                    </article>
+                    <article class="flow-step" data-reveal style="--d:80ms">
+                        <span class="flow-num" aria-hidden="true">2</span>
+                        <div>
+                            <h3>El agente toma el pedido</h3>
+                            <p>Responde con formalidad, anota el pedido y deja listo el borrador con producto, cantidad, unidad y precio.</p>
+                        </div>
+                    </article>
+                    <article class="flow-step" data-reveal style="--d:160ms">
+                        <span class="flow-num" aria-hidden="true">3</span>
+                        <div>
+                            <h3>Se consolida la compra</h3>
+                            <p>Lo pedido se agrupa por producto con el precio de compra del día y se reparte por proveedor.</p>
+                        </div>
+                    </article>
+                    <article class="flow-step" data-reveal style="--d:240ms">
+                        <span class="flow-num" aria-hidden="true">4</span>
+                        <div>
+                            <h3>Sale a la calle</h3>
+                            <p>Orden de compra por proveedor y ruta de entregas del día, con mapa y orden de paradas.</p>
+                        </div>
+                    </article>
+                    <article class="flow-step" data-reveal style="--d:320ms">
+                        <span class="flow-num" aria-hidden="true">5</span>
+                        <div>
+                            <h3>Queda el pago</h3>
+                            <p>Los pagos se consolidan por período y por beneficiario, con su estado y su exportación.</p>
+                        </div>
+                    </article>
                 </div>
-                <p class="sync-note" data-reveal><strong>También pueden conectarse con aplicaciones móviles.</strong> Diseñamos soluciones web y apps que comparten información para que el equipo gestione sus tareas desde el computador o el teléfono. La sincronización se define según las necesidades y el alcance de cada proyecto.</p>
             </div>
         </section>
 
-        <section class="section band" id="plantillas">
+        <section class="section band" id="como-funciona">
             <div class="wrap">
                 <div data-reveal>
-                    <p class="eyebrow">Explora las demostraciones</p>
-                    <h2 class="title">Tres ejemplos para empezar a imaginarlo</h2>
-                    <p class="subtitle">Estas plantillas muestran una dirección funcional y visual neutra. Cada solución se personaliza para la identidad y los procesos de tu negocio.</p>
+                    <p class="eyebrow">Cómo funciona</p>
+                    <h2 class="title">WhatsApp es el canal. La automatización vive en tu CRM</h2>
+                    <p class="subtitle">El canal se cambia sin reescribir el sistema.</p>
                 </div>
-                <div class="template-row" data-reveal>
-                    <a class="template-link" href="plataforma-web.html">Landing para negocios <span>Abrir demo</span></a>
-                    <a class="template-link" href="crm.html">CRM para negocios <span>Abrir demo</span></a>
-                    <a class="template-link" href="inventario.html">Control de inventario <span>Abrir demo</span></a>
+
+                <div class="grid-cards" style="margin-top:30px">
+                    <article class="card" data-reveal>
+                        <span class="card-icon" aria-hidden="true">⇄</span>
+                        <h3>El canal no es el transporte</h3>
+                        <p>Hoy funciona con Baileys, un gateway propio con sesión por QR y sin webhook público. Pasar a la Cloud API de Meta es cambiar una variable de entorno.</p>
+                    </article>
+                    <article class="card" data-reveal style="--d:100ms">
+                        <span class="card-icon" aria-hidden="true">◎</span>
+                        <h3>El cerebro vive en tu negocio</h3>
+                        <p>El agente corre dentro del CRM: pide el perfil del cliente, razona por un proxy compatible con OpenAI y responde con las reglas de tu negocio. La llave de IA nunca sale del CRM.</p>
+                    </article>
+                    <article class="card" data-reveal style="--d:200ms">
+                        <span class="card-icon" aria-hidden="true">⚗</span>
+                        <h3>Se prueba antes de hablar con clientes reales</h3>
+                        <p>El laboratorio permite afinar el tono y las reglas con clientes simulados. Solo después se abre el agente al público.</p>
+                    </article>
                 </div>
             </div>
         </section>
 
-        <section class="section" id="aplicaciones">
+        <section class="section" id="modulos">
             <div class="wrap">
                 <div data-reveal>
-                    <p class="eyebrow">Aplicaciones AstroSeec</p>
-                    <h2 class="title">Aplicaciones creadas por AstroSeec</h2>
-                    <p class="subtitle">Juegos y herramientas móviles para jugar, organizarte, cuidar tus hábitos y gestionar tus finanzas.</p>
+                    <p class="eyebrow">Módulos</p>
+                    <h2 class="title">Los seis módulos</h2>
+                    <p class="subtitle">Los seis módulos comparten cliente, pedido y precio.</p>
                 </div>
 
-                <div class="apps-spotlight" aria-label="Aplicaciones destacadas">
-                    <a class="apps-feature apps-feature-racing" href="carsduels.html" data-reveal>
-                        <img src="assets/carsduels/icon.png?v=20261125" alt="" width="76" height="76" loading="lazy">
-                        <span class="apps-feature-copy"><span class="app-kicker">Juego · Carreras arcade</span><strong>Cars Duels 3D</strong><span>28 circuitos. Tu próxima vuelta empieza aquí.</span></span>
-                        <span class="apps-feature-arrow" aria-hidden="true">↗</span>
-                    </a>
-                    <a class="apps-feature apps-feature-impostor" href="impostorduels.html" data-reveal style="--d:100ms">
-                        <img src="assets/impostorduels.png" alt="" width="76" height="76" loading="lazy">
-                        <span class="apps-feature-copy"><span class="app-kicker">Juego · Deducción y palabras</span><strong>Impostor Duels</strong><span>Lee las pistas, encuentra al impostor y gana recompensas.</span></span>
-                        <span class="apps-feature-arrow" aria-hidden="true">↗</span>
-                    </a>
+                <div class="module-grid">
+                    <article class="card module-card" data-reveal>
+                        <span class="card-icon" aria-hidden="true">✉</span>
+                        <h3>Bandeja</h3>
+                        <p>Todos los mensajes en un solo lugar, clasificados como pedido, consulta, reclamo o confirmación y asociados a su pedido, con el historial del cliente a la vista.</p>
+                    </article>
+                    <article class="card module-card" data-reveal style="--d:80ms">
+                        <span class="card-icon" aria-hidden="true">▦</span>
+                        <h3>Pedidos y catálogo</h3>
+                        <p>Captura estructurada por línea: producto, cantidad, unidad y precio, con la unidad canónica del negocio (kg, lb o unidad) y exportación a hoja de cálculo.</p>
+                    </article>
+                    <article class="card module-card" data-reveal style="--d:160ms">
+                        <span class="card-icon" aria-hidden="true">≡</span>
+                        <h3>Consolidado</h3>
+                        <p>Lo pedido agrupado por producto con el precio de compra del día, el total a pagar por proveedor y los cortes de pedidos confirmados.</p>
+                    </article>
+                    <article class="card module-card" data-reveal style="--d:240ms">
+                        <span class="card-icon" aria-hidden="true">⛟</span>
+                        <h3>Proveedores</h3>
+                        <p>Una orden de compra por proveedor, con estados borrador, enviado y recibido, y la comparación entre lo pedido y lo recibido.</p>
+                    </article>
+                    <article class="card module-card" data-reveal style="--d:320ms">
+                        <span class="card-icon" aria-hidden="true">⌖</span>
+                        <h3>Rutas</h3>
+                        <p>El plan de entregas del día por zona, con mapa real (Leaflet y OpenStreetMap) y el orden de las paradas.</p>
+                    </article>
+                    <article class="card module-card" data-reveal style="--d:400ms">
+                        <span class="card-icon" aria-hidden="true">$</span>
+                        <h3>Pagos</h3>
+                        <p>Consolidación por período y por beneficiario, con el estado de cada pago y su exportación.</p>
+                    </article>
                 </div>
 
-                <ul class="app-list">
-                    <li style="--tint:#efe3c2" data-reveal>
-                        <div class="app-row">
-                            <span class="app-tile"><img src="assets/cashvault.jpeg" alt="Icono de Cash Vault"></span>
-                            <div>
-                                <span class="app-kicker">Finanzas</span>
-                                <h3>Cash Vault</h3>
-                                <p>Tu asistente inteligente de finanzas personales y del hogar. Gestiona presupuestos por categorías, planifica metas con predicciones de ahorro basadas en tu historial y controla la economía familiar de forma compartida.</p>
-                            </div>
-                            <div class="actions">
-                                <a class="btn btn-dark btn-sm" href="https://play.google.com/store/apps/details?id=com.cashvault.app" target="_blank" rel="noopener">
-                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.5v17a1 1 0 001.5.86l14-8.5a1 1 0 000-1.72l-14-8.5A1 1 0 006 3.5z"/></svg>
-                                    Google Play
-                                </a>
-                                <a class="btn btn-outline btn-sm" href="cashvault.html">Más info</a>
-                            </div>
-                        </div>
-                    </li>
-                    <li style="--tint:#cfe8ee" data-reveal>
-                        <div class="app-row">
-                            <span class="app-tile"><img src="assets/aquavida.png" alt="Icono de AquaVida"></span>
-                            <div>
-                                <span class="app-kicker">Bienestar</span>
-                                <h3>AquaVida</h3>
-                                <p>Crea hábitos saludables de hidratación diaria. Calcula metas personalizadas según tu peso y nivel de actividad física, visualiza tu progreso con un vaso animado interactivo y recibe recordatorios inteligentes.</p>
-                            </div>
-                            <div class="actions">
-                                <a class="btn btn-dark btn-sm" href="https://play.google.com/store/apps/details?id=com.aquavida.app" target="_blank" rel="noopener">
-                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.5v17a1 1 0 001.5.86l14-8.5a1 1 0 000-1.72l-14-8.5A1 1 0 006 3.5z"/></svg>
-                                    Google Play
-                                </a>
-                                <a class="btn btn-outline btn-sm" href="aquavida.html">Más info</a>
-                            </div>
-                        </div>
-                    </li>
-                    <li style="--tint:#ece6d8" data-reveal>
-                        <div class="app-row">
-                            <span class="app-tile"><img src="assets/misnotas.png" alt="Icono de Mis Notas"></span>
-                            <div>
-                                <span class="app-kicker">Diario personal</span>
-                                <h3>Mis Notas</h3>
-                                <p>Tu diario personal y registro emocional con diseño cálido de cuaderno. Registra tu estado de ánimo diario, colorea tu calendario mensual, añade fotos y protege tus memorias con PIN y huella.</p>
-                            </div>
-                            <div class="actions">
-                                <a class="btn btn-dark btn-sm" href="https://play.google.com/store/apps/details?id=com.misnotasdiario.app" target="_blank" rel="noopener">
-                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.5v17a1 1 0 001.5.86l14-8.5a1 1 0 000-1.72l-14-8.5A1 1 0 006 3.5z"/></svg>
-                                    Google Play
-                                </a>
-                                <a class="btn btn-outline btn-sm" href="misnotas.html">Más info</a>
-                            </div>
-                        </div>
-                    </li>
-                    <li style="--tint:#f3dcd7" data-reveal>
-                        <div class="app-row">
-                            <span class="app-tile"><img src="assets/fruitduels.png" alt="Icono de Fruit Duels"></span>
-                            <div>
-                                <span class="app-kicker">Juego · Casual</span>
-                                <h3>Fruit Duels</h3>
-                                <p>Fusiona frutas, reta a tus amigos en duelos, descubre mascotas Fruti Salvajes, clanes y la Ruta Dorada.</p>
-                            </div>
-                            <div class="actions">
-                                <a class="btn btn-dark btn-sm" href="https://play.google.com/store/apps/details?id=com.astroseec.fruitduels2" target="_blank" rel="noopener">
-                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.5v17a1 1 0 001.5.86l14-8.5a1 1 0 000-1.72l-14-8.5A1 1 0 006 3.5z"/></svg>
-                                    Google Play
-                                </a>
-                                <a class="btn btn-outline btn-sm" href="fruitduels.html">Más info</a>
-                            </div>
-                        </div>
-                    </li>
-                    <li style="--tint:#efdfbb" data-reveal>
-                        <div class="app-row">
-                            <span class="app-tile"><img src="assets/carsduels/icon.png?v=20261125" alt="Icono de Cars Duels 3D"></span>
-                            <div>
-                                <span class="app-kicker">Juego · Carreras arcade</span>
-                                <h3>Cars Duels 3D</h3>
-                                <p>Corre en 28 circuitos, elige entre 14 coches y persigue tu mejor vuelta en duelos locales o contrarreloj.</p>
-                            </div>
-                            <div class="actions">
-                                <a class="btn btn-outline btn-sm" href="carsduels.html">Más info</a>
-                            </div>
-                        </div>
-                    </li>
-                    <li style="--tint:#d5e6e2" data-reveal>
-                        <div class="app-row">
-                            <span class="app-tile"><img src="assets/wifiradar.png" alt="Icono de WiFi Radar"></span>
-                            <div>
-                                <span class="app-kicker">Utilidades · Redes</span>
-                                <h3>WiFi Radar</h3>
-                                <p>Escanea tu red WiFi y descubre qué dispositivos están conectados: identifícalos, márcalos como confianza y ubícalos en el mapa de tu casa. Incluye analizador de canales, test de velocidad, auditoría de seguridad y una academia para blindar tu red.</p>
-                            </div>
-                            <div class="actions">
-                                <a class="btn btn-dark btn-sm" href="https://play.google.com/store/apps/details?id=com.astroseec.wifiradar" target="_blank" rel="noopener">
-                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.5v17a1 1 0 001.5.86l14-8.5a1 1 0 000-1.72l-14-8.5A1 1 0 006 3.5z"/></svg>
-                                    Google Play
-                                </a>
-                                <a class="btn btn-outline btn-sm" href="wifiradar.html">Más info</a>
-                            </div>
-                        </div>
-                    </li>
-                    <li style="--tint:#dbe4f2" data-reveal>
-                        <div class="app-row">
-                            <span class="app-tile"><img src="assets/oraciondiaria.png" alt="Icono de Oración Diaria"></span>
-                            <div>
-                                <span class="app-kicker">Espiritualidad</span>
-                                <h3>Oración Diaria</h3>
-                                <p>Tu compañero de oración de cada día: una oración y reflexión nuevas a diario, planes de oración, rosario, biblioteca y quiz. Gana semillas al abrir la app, sube de nivel y profundiza en tu fe paso a paso.</p>
-                            </div>
-                            <div class="actions">
-                                <a class="btn btn-dark btn-sm" href="https://play.google.com/store/apps/details?id=com.astroseec.oraciondiaria" target="_blank" rel="noopener">
-                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.5v17a1 1 0 001.5.86l14-8.5a1 1 0 000-1.72l-14-8.5A1 1 0 006 3.5z"/></svg>
-                                    Google Play
-                                </a>
-                                <a class="btn btn-outline btn-sm" href="oraciondiaria.html">Más info</a>
-                            </div>
-                        </div>
-                    </li>
-                    <li style="--tint:#e3dcf3" data-reveal>
-                        <div class="app-row">
-                            <span class="app-tile"><img src="assets/snakeduels.png" alt="Icono de Snake Duels"></span>
-                            <div>
-                                <span class="app-kicker">Juego · Arcade</span>
-                                <h3>Snake Duels</h3>
-                                <p>Duelos de serpientes estilo arena .io: crece comiendo frutas, rodea a tus rivales y sé el último en pie. Personaliza tu serpiente con skins y temas, y compite por el podio con progreso, retos y clasificaciones.</p>
-                            </div>
-                            <div class="actions">
-                                <a class="btn btn-dark btn-sm" href="https://play.google.com/store/apps/details?id=com.astroseec.snakeduels" target="_blank" rel="noopener">
-                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.5v17a1 1 0 001.5.86l14-8.5a1 1 0 000-1.72l-14-8.5A1 1 0 006 3.5z"/></svg>
-                                    Google Play
-                                </a>
-                                <a class="btn btn-outline btn-sm" href="snakeduels.html">Más info</a>
-                            </div>
-                        </div>
-                    </li>
-                    <li style="--tint:#e6d9bf" data-reveal>
-                        <div class="app-row">
-                            <span class="app-tile"><img src="assets/impostorduels.png" alt="Icono de Impostor Duels"></span>
-                            <div>
-                                <span class="app-kicker">Juego · Fiesta</span>
-                                <h3>Impostor Duels</h3>
-                                <p>Un juego de deducción del oeste: descubre la palabra y desenmascara al impostor. Juega pasando el móvil, en solitario con bots o en una mesa por Wi-Fi.</p>
-                            </div>
-                            <div class="actions">
-                                <a class="btn btn-outline btn-sm" href="impostorduels.html">Más info</a>
-                                <a class="btn btn-dark btn-sm" href="https://play.google.com/store/apps/details?id=com.astroseec.impostorduels" target="_blank" rel="noopener">Google Play</a>
-                            </div>
-                        </div>
-                    </li>
-                </ul>
+                <p class="note" data-reveal>
+                    <b>¿Quieres ver el recorrido completo?</b> La demo sigue un pedido real, desde el mensaje del cliente hasta el pago al proveedor: <a href="crm-demo.html">ver la demo</a>.
+                </p>
+            </div>
+        </section>
+
+        <section class="section band-deep" id="infraestructura">
+            <div class="wrap">
+                <div data-reveal>
+                    <p class="eyebrow">Instalación</p>
+                    <h2 class="title">Local en tu negocio o en la nube</h2>
+                    <p class="subtitle">El mismo CRM en las dos modalidades.</p>
+                </div>
+
+                <div class="infra-grid">
+                    <article class="infra-card" data-reveal>
+                        <span class="infra-kicker">Opción 1</span>
+                        <h3>Local</h3>
+                        <p>Un equipo en el negocio. Sin Docker ni WSL: la base de datos es una carpeta en disco y los respaldos quedan a cargo del cliente.</p>
+                    </article>
+                    <article class="infra-card" data-reveal style="--d:120ms">
+                        <span class="infra-kicker">Opción 2</span>
+                        <h3>Web</h3>
+                        <p>Un VPS con dominio a nombre del negocio y el webhook HTTPS público que exige la Cloud API oficial de Meta.</p>
+                    </article>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="section band" id="verticales">
+            <div class="wrap">
+                <div data-reveal>
+                    <p class="eyebrow">Casos de uso</p>
+                    <h2 class="title">Un mismo sistema para negocios distintos</h2>
+                    <p class="subtitle">La frutería es el caso de referencia; el sistema sirve para cualquier negocio que venda por WhatsApp.</p>
+                </div>
+
+                <div class="vertical-grid">
+                    <article class="vertical-card" data-reveal style="--tint:#efe3c2">
+                        <h3>Restaurantes con domicilio</h3>
+                        <p>El pedido por chat se confirma con hora y dirección, y la ruta reparte las entregas por zona.</p>
+                    </article>
+                    <article class="vertical-card" data-reveal style="--d:90ms; --tint:#cfe8ee">
+                        <h3>Comercio con reparto</h3>
+                        <p>La venta se convierte en pedido, en compra consolidada y en ruta de entrega.</p>
+                    </article>
+                    <article class="vertical-card" data-reveal style="--d:180ms; --tint:#ece6d8">
+                        <h3>Servicios con agenda</h3>
+                        <p>El chatbot califica al cliente, recoge los datos de la cita y avisa cuando toca confirmar.</p>
+                    </article>
+                    <article class="vertical-card" data-reveal style="--d:270ms; --tint:#d5e6e2">
+                        <h3>Distribuidoras</h3>
+                        <p>El consolidado por producto arma la orden de compra y las rutas organizan el reparto por zona.</p>
+                    </article>
+                </div>
             </div>
         </section>
 
@@ -560,8 +438,13 @@
                         </figure>
                     </div>
                     <div data-reveal style="--d:120ms">
-                        <p class="about-text">Somos un equipo de desarrollo digital de Bogotá que crea plataformas web y aplicaciones móviles a la medida.</p>
-                        <p class="about-more">Trabajamos codo a codo con cada negocio: entendemos sus procesos, priorizamos lo que necesita y lo convertimos en una herramienta fácil de usar. Diseñamos soluciones web que también pueden conectarse con aplicaciones para acompañar al equipo en su trabajo diario.</p>
+                        <p class="about-text">Somos un equipo de desarrollo digital de Bogotá que construye plataformas web y aplicaciones móviles a la medida, entendiendo primero el proceso del negocio.</p>
+                        <p class="about-more">Voice nació de esa forma de trabajar: primero el proceso real (pedidos, compras, proveedores y entregas) y después la herramienta. También mantenemos nuestras propias apps para jugar, organizarte, cuidar tus hábitos y gestionar tus finanzas.</p>
+                        <div class="hero-actions" style="margin-top:26px">
+                            <a class="btn btn-dark btn-sm" href="crm-demo.html">Ver la demo</a>
+                            <a class="btn btn-outline btn-sm" href="apps.html">Ver nuestras apps</a>
+                            <a class="btn btn-outline btn-sm" href="servicios.html">Otros servicios</a>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -572,19 +455,21 @@
         <div class="wrap">
             <p class="eyebrow">Contacto</p>
             <h2 class="title">¿Hablamos?</h2>
-            <p class="cta-form">Cuéntanos qué parte de tu negocio quieres organizar, digitalizar o llevar al móvil:</p>
+            <p class="cta-form">Cuéntanos qué parte de tu negocio quieres automatizar con WhatsApp e IA:</p>
             <button class="btn btn-brass btn-form-open" type="button">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.5v17a1 1 0 001.5.86l14-8.5a1 1 0 000-1.72l-14-8.5A1 1 0 006 3.5z"/></svg>
                 Hablemos de mi proyecto
             </button>
 
             <div class="foot">
-                <a class="brand" href="#inicio">
+                <a class="brand" href="index.html">
                     <span class="mark"><img src="LOGO_ASTROSEEC.jpeg" alt="" width="30" height="30"></span>
                     <span class="brand-name">AstroSeec</span>
                 </a>
                 <span>&copy; <span id="year">2026</span> AstroSeec. Todos los derechos reservados.</span>
                 <nav class="foot-links" aria-label="Enlaces legales">
+                    <a href="index.html">Voice</a>
+                    <a href="apps.html">Apps</a>
                     <a href="servicios.html">Otros Servicios</a>
                     <a href="Politicies.html">Política de privacidad</a>
                     <a href="delete-account.html">Eliminar cuenta</a>

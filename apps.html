@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0e2622">
+    <meta name="description" content="Las aplicaciones de AstroSeec: juegos y herramientas móviles para jugar, organizarte, cuidar tus hábitos y gestionar tus finanzas.">
+    <title>Apps de AstroSeec · Juegos y herramientas móviles</title>
+
+    <link rel="icon" type="image/jpeg" href="LOGO_ASTROSEEC.jpeg">
+    <link rel="apple-touch-icon" href="LOGO_ASTROSEEC.jpeg">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Apps de AstroSeec">
+    <meta property="og:description" content="Juegos y herramientas móviles para jugar, organizarte, cuidar tus hábitos y gestionar tus finanzas.">
+    <meta property="og:image" content="LOGO_ASTROSEEC.jpeg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="LOGO_ASTROSEEC.jpeg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="themes/themes.css">
+
+    <style>
+        /* ---- Hero de la página de apps ---- */
+        .apps-hero {
+            position: relative;
+            background: radial-gradient(90% 80% at 78% 30%, #17403a 0%, var(--vault) 55%, var(--vault-deep) 100%);
+            color: var(--paper);
+            overflow: hidden;
+            padding: calc(var(--nav-h) + 64px) 0 clamp(56px, 8vw, 96px);
+        }
+        .apps-hero .rings-bg {
+            position: absolute;
+            right: -18%; top: 50%;
+            width: min(120vh, 900px);
+            transform: translateY(-50%);
+            pointer-events: none;
+        }
+        .apps-hero-in { position: relative; z-index: 2; max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+        .apps-hero h1 {
+            font-weight: 800;
+            font-size: clamp(2.3rem, 5vw, 3.8rem);
+            line-height: 1.02;
+            letter-spacing: -0.035em;
+            max-width: 16ch;
+        }
+        .apps-hero .lede { margin-top: 22px; max-width: 54ch; font-size: 18px; line-height: 1.62; color: var(--soft); }
+        .apps-hero .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+
+        /* ---- Listado de apps ---- */
+        .app-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-top:22px; }
+        .app-row {
+            display: grid;
+            grid-template-columns: 68px 1fr;
+            gap: 17px;
+            align-items: start;
+            min-height: 100%;
+            padding: 22px 0;
+            border: 0;
+        }
+        .app-list li { min-width:0; padding:0 22px; border:1px solid var(--line-dark); border-radius:18px; background:color-mix(in srgb,var(--tint) 22%,#fff 78%); }
+        .app-list li:last-child { border-bottom: 1px solid var(--line-dark); }
+        .app-row .app-tile {
+            width: 68px; height: 68px;
+            border: 1px solid rgba(20,38,33,.14);
+        }
+        .app-row h3 {
+            font-weight: 700;
+            font-size: 21px;
+            letter-spacing: -0.02em;
+            margin-bottom: 5px;
+        }
+        .app-kicker {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 12.5px;
+            font-weight: 600;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: var(--brass);
+        }
+        .app-row p { font-size: 13px; line-height: 1.5; color: var(--ink-soft); max-width: 58ch; }
+        .app-row .app-kicker { font-size:10px; margin-bottom:4px; }
+        .app-row .actions { grid-column:2; margin-top:2px; }
+        .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+        .apps-spotlight { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin-top:34px; }
+        .apps-feature { position:relative; display:flex; align-items:center; gap:20px; min-height:150px; padding:25px 54px 25px 25px; overflow:hidden; border:1px solid rgba(255,255,255,.12); border-radius:22px; color:var(--paper); text-decoration:none; transition:transform .22s,border-color .22s,box-shadow .22s; }
+        .apps-feature:hover { transform:translateY(-4px); border-color:var(--brass); box-shadow:0 16px 36px rgba(14,38,34,.16); }
+        .apps-feature-racing { background:radial-gradient(ellipse at 90% 0%,#77439a 0,transparent 55%),linear-gradient(125deg,#171625,#29203a); }
+        .apps-feature-impostor { background:radial-gradient(ellipse at 90% 0%,#a34b2b 0,transparent 55%),linear-gradient(125deg,#29150e,#56301f); }
+        .apps-feature>img { width:76px; height:76px; flex:0 0 76px; object-fit:cover; border-radius:19px; box-shadow:0 9px 23px #0005; }
+        .apps-feature-copy { display:grid; gap:5px; }
+        .apps-feature-copy .app-kicker { margin:0; color:#efc66d; font-size:10px; }
+        .apps-feature-copy strong { font-family:var(--display); font-size:clamp(1.25rem,2.5vw,1.8rem); letter-spacing:-.025em; }
+        .apps-feature-copy>span:last-child { color:#e1ddd5; font-size:13px; line-height:1.45; }
+        .apps-feature-arrow { position:absolute; right:22px; top:21px; color:#fff; font-size:1.3rem; }
+
+        .apps-note { margin-top:32px; padding:22px 26px; border:1px solid var(--line-dark); border-radius:20px; background:rgba(255,255,255,.45); color:var(--ink-soft); font-size:16px; line-height:1.65; }
+        .apps-note strong { color:var(--ink); }
+
+        @media (max-width: 960px) {
+            .apps-hero .rings-bg { right: -60%; top: 70%; }
+        }
+        @media (max-width: 760px) {
+            .nav-in { gap: 8px; padding: 0 14px; }
+            .nav-links { flex: 1; max-width: calc(100vw - 130px); overflow-x: auto; justify-content: flex-start; scrollbar-width: none; }
+            .nav-links::-webkit-scrollbar { display: none; }
+            .nav-links a { padding: 9px 8px; font-size: 12.5px; }
+        }
+        @media (max-width: 680px) {
+            .app-list { grid-template-columns:1fr; gap:10px; margin-top:15px; }
+            .app-list li { padding-inline:17px; border-radius:15px; }
+            .app-row { grid-template-columns:58px 1fr; gap:13px; align-items:start; padding-block:18px; }
+            .app-row .app-tile { width:58px; height:58px; }
+            .app-row .actions { grid-column:2; }
+            .app-row h3 { font-size: 21px; }
+            .apps-spotlight { grid-template-columns:1fr; gap:11px; margin-top:26px; }
+            .apps-feature { min-height:125px; padding:18px 48px 18px 18px; border-radius:17px; gap:15px; }
+            .apps-feature>img { width:62px; height:62px; flex-basis:62px; border-radius:15px; }
+            .apps-feature-copy>span:last-child { font-size:12px; }
+            .apps-hero .hero-actions .btn { flex: 1 1 100%; }
+        }
+    </style>
+    <script defer src="/_vercel/insights/script.js"></script>
+    <meta name="google-site-verification" content="3AgqNUMNFEMQFWHNADAPRXRTiRzyWdpGQ23AVqAGW4A" />
+</head>
+<body>
+    <a class="skip" href="#aplicaciones">Saltar al contenido</a>
+
+    <header class="nav">
+        <div class="nav-in">
+            <a class="brand" href="index.html" aria-label="AstroSeec, inicio">
+                <span class="mark"><img src="LOGO_ASTROSEEC.jpeg" alt="" width="38" height="38"></span>
+                <span class="brand-name">AstroSeec</span>
+            </a>
+            <nav class="nav-links" aria-label="Principal">
+                <a href="index.html">Voice</a>
+                <a href="apps.html" aria-current="page">Apps</a>
+                <a href="servicios.html">Otros Servicios</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="apps-hero">
+            <div class="rings-bg" aria-hidden="true">
+                <svg viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg">
+                    <g>
+                        <circle cx="500" cy="500" r="480" fill="none" stroke="#f1ece1" stroke-opacity=".1" stroke-width="14" stroke-dasharray="2 14.755"/>
+                        <circle cx="500" cy="500" r="446" fill="none" stroke="#f1ece1" stroke-opacity=".12" stroke-width="1.5"/>
+                        <circle cx="500" cy="500" r="425" fill="none" stroke="#f1ece1" stroke-opacity=".07" stroke-width="10" stroke-dasharray="3 19.51"/>
+                        <circle cx="500" cy="500" r="380" fill="none" stroke="#c8a24a" stroke-opacity=".5" stroke-width="1.5"/>
+                        <circle cx="500" cy="500" r="352" fill="none" stroke="#f1ece1" stroke-opacity=".08" stroke-width="1.5"/>
+                    </g>
+                </svg>
+            </div>
+
+            <div class="apps-hero-in">
+                <p class="eyebrow">Aplicaciones AstroSeec</p>
+                <h1>Nueve apps para jugar, organizarte, cuidar tus hábitos y gestionar tus finanzas</h1>
+                <p class="lede">Cada app es un producto propio, con su ficha, su versión para Android y su comunidad. Aquí están las nueve, con su descripción y su descarga.</p>
+                <div class="hero-actions">
+                    <a class="btn btn-brass" href="#aplicaciones">Ver todas las apps</a>
+                    <a class="btn btn-ghost" href="index.html">Ver Voice, nuestro CRM <span aria-hidden="true">↘</span></a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="aplicaciones">
+            <div class="wrap">
+                <div data-reveal>
+                    <p class="eyebrow">Aplicaciones destacadas</p>
+                    <h2 class="title">Las dos más recientes</h2>
+                    <p class="subtitle">Juegos nuevos, listos para descargar y para jugar con amigos en la misma mesa.</p>
+                </div>
+
+                <div class="apps-spotlight" aria-label="Aplicaciones destacadas">
+                    <a class="apps-feature apps-feature-racing" href="carsduels.html" data-reveal>
+                        <img src="assets/carsduels/icon.png?v=20261125" alt="" width="76" height="76" loading="lazy">
+                        <span class="apps-feature-copy"><span class="app-kicker">Juego · Carreras arcade</span><strong>Cars Duels 3D</strong><span>28 circuitos. Tu próxima vuelta empieza aquí.</span></span>
+                        <span class="apps-feature-arrow" aria-hidden="true">↗</span>
+                    </a>
+                    <a class="apps-feature apps-feature-impostor" href="impostorduels.html" data-reveal style="--d:100ms">
+                        <img src="assets/impostorduels.png" alt="" width="76" height="76" loading="lazy">
+                        <span class="apps-feature-copy"><span class="app-kicker">Juego · Deducción y palabras</span><strong>Impostor Duels</strong><span>Lee las pistas, encuentra al impostor y gana recompensas.</span></span>
+                        <span class="apps-feature-arrow" aria-hidden="true">↗</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" style="padding-top: 0" id="todas">
+            <div class="wrap">
+                <div data-reveal>
+                    <p class="eyebrow">Todas las apps</p>
+                    <h2 class="title">El catálogo completo</h2>
+                </div>
+
+                <ul class="app-list">
+                    <li style="--tint:#efe3c2" data-reveal>
+                        <div class="app-row">
+                            <span class="app-tile"><img src="assets/cashvault.jpeg" alt="Icono de Cash Vault"></span>
+                            <div>
+                                <span class="app-kicker">Finanzas</span>
+                                <h3>Cash Vault</h3>
+                                <p>Tu asistente inteligente de finanzas personales y del hogar. Gestiona presupuestos por categorías, planifica metas con predicciones de ahorro basadas en tu historial y controla la economía familiar de forma compartida.</p>
+                            </div>
+                            <div class="actions">
+                                <a class="btn btn-dark btn-sm" href="https://play.google.com/store/apps/details?id=com.cashvault.app" target="_blank" rel="noopener">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.5v17a1 1 0 001.5.86l14-8.5a1 1 0 000-1.72l-14-8.5A1 1 0 006 3.5z"/></svg>
+                                    Google Play
+                                </a>
+                                <a class="btn btn-outline btn-sm" href="cashvault.html">Más info</a>
+                            </div>
+                        </div>
+                    </li>
+                    <li style="--tint:#cfe8ee" data-reveal>
+                        <div class="app-row">
+                            <span class="app-tile"><img src="assets/aquavida.png" alt="Icono de AquaVida"></span>
+                            <div>
+                                <span class="app-kicker">Bienestar</span>
+                                <h3>AquaVida</h3>
+                                <p>Crea hábitos saludables de hidratación diaria. Calcula metas personalizadas según tu peso y nivel de actividad física, visualiza tu progreso con un vaso animado interactivo y recibe recordatorios inteligentes.</p>
+                            </div>
+                            <div class="actions">
+                                <a class="btn btn-dark btn-sm" href="https://play.google.com/store/apps/details?id=com.aquavida.app" target="_blank" rel="noopener">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.5v17a1 1 0 001.5.86l14-8.5a1 1 0 000-1.72l-14-8.5A1 1 0 006 3.5z"/></svg>
+                                    Google Play
+                                </a>
+                                <a class="btn btn-outline btn-sm" href="aquavida.html">Más info</a>
+                            </div>
+                        </div>
+                    </li>
+                    <li style="--tint:#ece6d8" data-reveal>
+                        <div class="app-row">
+                            <span class="app-tile"><img src="assets/misnotas.png" alt="Icono de Mis Notas"></span>
+                            <div>
+                                <span class="app-kicker">Diario personal</span>
+                                <h3>Mis Notas</h3>
+                                <p>Tu diario personal y registro emocional con diseño cálido de cuaderno. Registra tu estado de ánimo diario, colorea tu calendario mensual, añade fotos y protege tus memorias con PIN y huella.</p>
+                            </div>
+                            <div class="actions">
+                                <a class="btn btn-dark btn-sm" href="https://play.google.com/store/apps/details?id=com.misnotasdiario.app" target="_blank" rel="noopener">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.5v17a1 1 0 001.5.86l14-8.5a1 1 0 000-1.72l-14-8.5A1 1 0 006 3.5z"/></svg>
+                                    Google Play
+                                </a>
+                                <a class="btn btn-outline btn-sm" href="misnotas.html">Más info</a>
+                            </div>
+                        </div>
+                    </li>
+                    <li style="--tint:#f3dcd7" data-reveal>
+                        <div class="app-row">
+                            <span class="app-tile"><img src="assets/fruitduels.png" alt="Icono de Fruit Duels"></span>
+                            <div>
+                                <span class="app-kicker">Juego · Casual</span>
+                                <h3>Fruit Duels</h3>
+                                <p>Fusiona frutas, reta a tus amigos en duelos, descubre mascotas Fruti Salvajes, clanes y la Ruta Dorada.</p>
+                            </div>
+                            <div class="actions">
+                                <a class="btn btn-dark btn-sm" href="https://play.google.com/store/apps/details?id=com.astroseec.fruitduels2" target="_blank" rel="noopener">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.5v17a1 1 0 001.5.86l14-8.5a1 1 0 000-1.72l-14-8.5A1 1 0 006 3.5z"/></svg>
+                                    Google Play
+                                </a>
+                                <a class="btn btn-outline btn-sm" href="fruitduels.html">Más info</a>
+                            </div>
+                        </div>
+                    </li>
+                    <li style="--tint:#efdfbb" data-reveal>
+                        <div class="app-row">
+                            <span class="app-tile"><img src="assets/carsduels/icon.png?v=20261125" alt="Icono de Cars Duels 3D"></span>
+                            <div>
+                                <span class="app-kicker">Juego · Carreras arcade</span>
+                                <h3>Cars Duels 3D</h3>
+                                <p>Corre en 28 circuitos, elige entre 14 coches y persigue tu mejor vuelta en duelos locales o contrarreloj.</p>
+                            </div>
+                            <div class="actions">
+                                <a class="btn btn-outline btn-sm" href="carsduels.html">Más info</a>
+                            </div>
+                        </div>
+                    </li>
+                    <li style="--tint:#d5e6e2" data-reveal>
+                        <div class="app-row">
+                            <span class="app-tile"><img src="assets/wifiradar.png" alt="Icono de WiFi Radar"></span>
+                            <div>
+                                <span class="app-kicker">Utilidades · Redes</span>
+                                <h3>WiFi Radar</h3>
+                                <p>Escanea tu red WiFi y descubre qué dispositivos están conectados: identifícalos, márcalos como confianza y ubícalos en el mapa de tu casa. Incluye analizador de canales, test de velocidad, auditoría de seguridad y una academia para blindar tu red.</p>
+                            </div>
+                            <div class="actions">
+                                <a class="btn btn-dark btn-sm" href="https://play.google.com/store/apps/details?id=com.astroseec.wifiradar" target="_blank" rel="noopener">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.5v17a1 1 0 001.5.86l14-8.5a1 1 0 000-1.72l-14-8.5A1 1 0 006 3.5z"/></svg>
+                                    Google Play
+                                </a>
+                                <a class="btn btn-outline btn-sm" href="wifiradar.html">Más info</a>
+                            </div>
+                        </div>
+                    </li>
+                    <li style="--tint:#dbe4f2" data-reveal>
+                        <div class="app-row">
+                            <span class="app-tile"><img src="assets/oraciondiaria.png" alt="Icono de Oración Diaria"></span>
+                            <div>
+                                <span class="app-kicker">Espiritualidad</span>
+                                <h3>Oración Diaria</h3>
+                                <p>Tu compañero de oración de cada día: una oración y reflexión nuevas a diario, planes de oración, rosario, biblioteca y quiz. Gana semillas al abrir la app, sube de nivel y profundiza en tu fe paso a paso.</p>
+                            </div>
+                            <div class="actions">
+                                <a class="btn btn-dark btn-sm" href="https://play.google.com/store/apps/details?id=com.astroseec.oraciondiaria" target="_blank" rel="noopener">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.5v17a1 1 0 001.5.86l14-8.5a1 1 0 000-1.72l-14-8.5A1 1 0 006 3.5z"/></svg>
+                                    Google Play
+                                </a>
+                                <a class="btn btn-outline btn-sm" href="oraciondiaria.html">Más info</a>
+                            </div>
+                        </div>
+                    </li>
+                    <li style="--tint:#e3dcf3" data-reveal>
+                        <div class="app-row">
+                            <span class="app-tile"><img src="assets/snakeduels.png" alt="Icono de Snake Duels"></span>
+                            <div>
+                                <span class="app-kicker">Juego · Arcade</span>
+                                <h3>Snake Duels</h3>
+                                <p>Duelos de serpientes estilo arena .io: crece comiendo frutas, rodea a tus rivales y sé el último en pie. Personaliza tu serpiente con skins y temas, y compite por el podio con progreso, retos y clasificaciones.</p>
+                            </div>
+                            <div class="actions">
+                                <a class="btn btn-dark btn-sm" href="https://play.google.com/store/apps/details?id=com.astroseec.snakeduels" target="_blank" rel="noopener">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.5v17a1 1 0 001.5.86l14-8.5a1 1 0 000-1.72l-14-8.5A1 1 0 006 3.5z"/></svg>
+                                    Google Play
+                                </a>
+                                <a class="btn btn-outline btn-sm" href="snakeduels.html">Más info</a>
+                            </div>
+                        </div>
+                    </li>
+                    <li style="--tint:#e6d9bf" data-reveal>
+                        <div class="app-row">
+                            <span class="app-tile"><img src="assets/impostorduels.png" alt="Icono de Impostor Duels"></span>
+                            <div>
+                                <span class="app-kicker">Juego · Fiesta</span>
+                                <h3>Impostor Duels</h3>
+                                <p>Un juego de deducción del oeste: descubre la palabra y desenmascara al impostor. Juega pasando el móvil, en solitario con bots o en una mesa por Wi-Fi.</p>
+                            </div>
+                            <div class="actions">
+                                <a class="btn btn-outline btn-sm" href="impostorduels.html">Más info</a>
+                                <a class="btn btn-dark btn-sm" href="https://play.google.com/store/apps/details?id=com.astroseec.impostorduels" target="_blank" rel="noopener">Google Play</a>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+
+                <p class="apps-note" data-reveal><strong>¿Necesitas algo para tu negocio?</strong> Voice, nuestro CRM con WhatsApp e IA, vive en <a href="index.html">la página principal</a>. También hacemos <a href="servicios.html">servicios de ciberseguridad</a> y otras soluciones a la medida.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="contact" id="contacto">
+        <div class="wrap">
+            <p class="eyebrow">Contacto</p>
+            <h2 class="title">¿Hablamos?</h2>
+            <p class="cta-form">Cuéntanos qué te gustaría construir:</p>
+            <a class="btn btn-brass" href="index.html?form=1">Cuéntanos tu proyecto</a>
+
+            <div class="foot">
+                <a class="brand" href="index.html">
+                    <span class="mark"><img src="LOGO_ASTROSEEC.jpeg" alt="" width="30" height="30"></span>
+                    <span class="brand-name">AstroSeec</span>
+                </a>
+                <span>&copy; <span id="year">2026</span> AstroSeec. Todos los derechos reservados.</span>
+                <nav class="foot-links" aria-label="Enlaces legales">
+                    <a href="index.html">Voice</a>
+                    <a href="apps.html" aria-current="page">Apps</a>
+                    <a href="servicios.html">Otros Servicios</a>
+                    <a href="Politicies.html">Política de privacidad</a>
+                    <a href="delete-account.html">Eliminar cuenta</a>
+                </nav>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js" defer></script>
+    <script src="themes/themes.js" defer></script>
+    <script src="visit.js" defer></script>
+</body>
+</html>

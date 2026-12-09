@@ -544,6 +544,43 @@ h1, h2, h3 { font-family: var(--display); letter-spacing: -0.03em; line-height: 
 }
 
 /* ----------------------------------------------------------
+   Notas y listas de demos (compartidas entre páginas)
+   ---------------------------------------------------------- */
+.sync-note {
+    margin-top: 28px;
+    padding: 22px 26px;
+    border: 1px solid var(--line-dark);
+    border-radius: 20px;
+    background: rgba(255, 255, 255, .45);
+    color: var(--ink-soft);
+    font-size: 16px;
+    line-height: 1.65;
+}
+.sync-note strong { color: var(--ink); }
+.sync-note a { color: var(--ink); text-underline-offset: 3px; }
+.template-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 28px; }
+.template-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 18px 20px;
+    border: 1px solid var(--line-dark);
+    border-radius: 16px;
+    background: var(--card);
+    text-decoration: none;
+    font-weight: 600;
+    color: var(--ink);
+    transition: transform .2s, border-color .2s;
+}
+.template-link:hover { transform: translateY(-2px); border-color: var(--brass); }
+.template-link span { color: var(--ink-soft); font-size: 13px; font-weight: 500; }
+
+@media (max-width: 760px) {
+    .template-row { grid-template-columns: 1fr; }
+}
+
+/* ----------------------------------------------------------
    Pie de página
    ---------------------------------------------------------- */
 .contact {
@@ -595,11 +632,11 @@ h1, h2, h3 { font-family: var(--display); letter-spacing: -0.03em; line-height: 
     transition-delay: var(--d, 0ms);
 }
 [data-reveal].is-in { opacity: 1; transform: none; }
-.solution-card[data-reveal], .template-link[data-reveal], #aplicaciones li[data-reveal] {
+.solution-card[data-reveal], .template-link[data-reveal], .app-list li[data-reveal] {
     transition-delay: var(--d, 0ms);
 }
-#aplicaciones li:nth-child(3n + 2) { --d: 90ms; }
-#aplicaciones li:nth-child(3n + 3) { --d: 180ms; }
+.app-list li:nth-child(3n + 2) { --d: 90ms; }
+.app-list li:nth-child(3n + 3) { --d: 180ms; }
 
 /* ----------------------------------------------------------
    Accesibilidad y responsive
@@ -961,6 +998,13 @@ h1, h2, h3 { font-family: var(--display); letter-spacing: -0.03em; line-height: 
 }
 .doc-item a { color: var(--ink); text-underline-offset: 3px; }
 .doc-item .btn { margin-top: 20px; }
+
+/* Variantes para secciones oscuras */
+.band .doc-item, .band-deep .doc-item { border-color: var(--line-light); }
+.band .doc-item h2, .band-deep .doc-item h2 { color: var(--paper); }
+.band .doc-item p, .band-deep .doc-item p,
+.band .doc-item li, .band-deep .doc-item li { color: var(--soft); }
+.band .doc-item a, .band-deep .doc-item a { color: var(--brass-lit); }
 
 .note {
     margin-top: 40px;

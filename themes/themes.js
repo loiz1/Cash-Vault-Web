@@ -1,6 +1,6 @@
 /* ============================================================
    AstroSeec — Cambio de diseño
-   Botón toggle en la navegación (junto a «Contacto»): cada clic
+   Botón toggle al final de la navegación: cada clic
    aplica un diseño aleatorio de los aprobados; doble clic vuelve
    al diseño original. El tema activo se guarda en localStorage.
    Solo cambia el diseño, nunca la información de la página.
@@ -18,26 +18,48 @@
         { id: '091', name: 'Día alpino' }
     ];
     var REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var heroSection = document.querySelector('.hero, .app-hero, .page-hero');
-    if (!heroSection) return; // sin zona hero no hay efectos ni selector
+    /* Zona de efectos: el hero de la página. */
+    var heroSection = document.querySelector('.hero, .app-hero, .apps-hero, .page-hero');
+    /* La navegación, donde vive el botón de diseño. */
+    var nav = document.querySelector('.nav-links');
+    if (!heroSection && !nav) return; // sin hero ni navegación no hay nada que hacer
 
     /* ---------- estado ---------- */
     var DEFAULT_THEME = '018'; // Diorama de papel
-    var S = { active: DEFAULT_THEME };
+    var S = { active: null };   // diseño aplicado ahora mismo en esta página
+    var pref = null;            // diseño guardado en el navegador
+    var raw = null;
+
+    /* El home y los servicios entran con el diseño guardado, tal como se ven
+       hoy. La página de apps abre en su diseño original y solo cambia cuando
+       el visitante usa el botón: su aspecto al cargar no se mueve. */
+    var THEME_ON_LOAD = !!heroSection && heroSection.matches('.hero, .app-hero, .page-hero');
+
     try {
-        var raw = localStorage.getItem(KEY);
+        raw = localStorage.getItem(KEY);
         if (raw === null) {
             // primera visita: diseño por defecto
             var old = JSON.parse(localStorage.getItem(OLD_KEY) || 'null');
-            if (old && THEMES.some(function (t) { return t.id === old.active; })) S.active = old.active;
-            localStorage.removeItem(OLD_KEY);
-            save();
+            pref = (old && THEMES.some(function (t) { return t.id === old.active; })) ? old.active : DEFAULT_THEME;
         } else {
             var saved = JSON.parse(raw);
-            S.active = saved && THEMES.some(function (t) { return t.id === saved.active; }) ? saved.active : null;
+            pref = (saved && THEMES.some(function (t) { return t.id === saved.active; })) ? saved.active : null;
         }
-    } catch (e) { /* estado por defecto */ }
-    function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } }
+    } catch (e) { pref = DEFAULT_THEME; }
+
+    function save(id) {
+        S.active = id;
+        try { localStorage.setItem(KEY, JSON.stringify({ active: id })); } catch (e) { }
+    }
+
+    if (THEME_ON_LOAD) {
+        S.active = pref;
+        if (raw === null) {
+            localStorage.removeItem(OLD_KEY);
+            save(pref);
+        }
+    }
+
     function themeById(id) {
         return THEMES.filter(function (t) { return t.id === id; })[0] || null;
     }
@@ -226,8 +248,7 @@
     var DICE_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.2" cy="8.2" r="1.15" fill="currentColor" stroke="none"/><circle cx="15.8" cy="15.8" r="1.15" fill="currentColor" stroke="none"/><circle cx="15.8" cy="8.2" r="1.15" fill="currentColor" stroke="none"/><circle cx="8.2" cy="15.8" r="1.15" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.15" fill="currentColor" stroke="none"/></svg>';
 
     function buildButton() {
-        var nav = document.querySelector('.nav-links');
-        if (!nav || document.body.classList.contains('business-home')) return;
+        if (!nav) return;
         btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'rvz-nav-btn';
@@ -267,8 +288,7 @@
         } else {
             document.documentElement.removeAttribute('data-theme');
         }
-        S.active = id;
-        save();
+        save(id);
         refreshButton();
     }
 

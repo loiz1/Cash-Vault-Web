@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0e2622">
+    <meta name="description" content="Demostración de Voice: un pedido entra por WhatsApp, el agente responde, consolida la compra, la envía a los proveedores y cierra con la ruta de entrega y el pago.">
+    <title>Voice · Recorrido de un pedido, paso a paso</title>
+
+    <link rel="icon" type="image/jpeg" href="LOGO_ASTROSEEC.jpeg">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="themes/themes.css">
+
+    <style>
+        /* ---- Barra superior ---- */
+        .df-bar {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 12px 24px;
+            background: var(--vault);
+            color: var(--soft);
+            font-size: 13.5px;
+        }
+        .df-bar a { color: var(--brass-lit); text-underline-offset: 3px; }
+
+        /* ---- Encabezado ---- */
+        .df-wrap { max-width: 1160px; margin: 0 auto; padding: 44px 24px 80px; }
+        .vd-head h1 {
+            font-family: var(--display);
+            font-weight: 800;
+            font-size: clamp(2rem, 4.2vw, 3rem);
+            letter-spacing: -0.03em;
+            line-height: 1.05;
+            margin: 10px 0 12px;
+        }
+        .df-sub { max-width: 66ch; font-size: 16.5px; line-height: 1.6; color: var(--ink-soft); }
+        .df-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+
+        /* ---- Progreso ---- */
+        .df-progress {
+            margin-top: 30px;
+            padding: 18px 20px;
+            border: 1px solid var(--line-dark);
+            border-radius: var(--r);
+            background: var(--card);
+        }
+        .df-progress-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 13.5px; color: var(--ink-soft); }
+        .df-progress-top b { font-family: var(--display); font-size: 15px; color: var(--ink); }
+        .df-progress-bar { margin-top: 12px; height: 6px; border-radius: 4px; background: rgba(14, 38, 34, .1); overflow: hidden; }
+        .df-progress-bar span { display: block; height: 100%; width: 0; border-radius: 4px; background: var(--brass); transition: width .6s ease; }
+        .df-stepper { margin-top: 14px; display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+        .df-stepper::-webkit-scrollbar { display: none; }
+        .df-stepper li {
+            flex: none;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            padding: 5px 11px;
+            border: 1px solid var(--line-dark);
+            border-radius: 999px;
+            font-size: 11.5px;
+            color: var(--ink-soft);
+            white-space: nowrap;
+            transition: background .35s ease, color .35s ease, border-color .35s ease;
+        }
+        .df-stepper li i { display: grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; background: rgba(14,38,34,.1); font-style: normal; font-size: 10px; font-weight: 700; color: var(--ink-soft); }
+        .df-stepper li.is-done { border-color: rgba(200,162,74,.55); color: var(--ink); }
+        .df-stepper li.is-done i { background: var(--brass); color: var(--vault-deep); }
+        .df-stepper li.is-on { background: var(--vault); border-color: var(--vault); color: var(--paper); }
+        .df-stepper li.is-on i { background: var(--brass); color: var(--vault-deep); }
+
+        /* ---- Distribución ---- */
+        .df-grid {
+            margin-top: 28px;
+            display: grid;
+            grid-template-columns: minmax(300px, 370px) 1fr;
+            gap: 26px;
+            align-items: start;
+        }
+        .df-grid > * { min-width: 0; }
+
+        /* ---- Chat ---- */
+        .df-chat {
+            position: sticky;
+            top: 70px;
+            overflow: hidden;
+            border: 1px solid var(--line-dark);
+            border-radius: var(--r-lg);
+            background: var(--card);
+            box-shadow: 0 18px 40px -30px rgba(14, 38, 34, .55);
+        }
+        .df-chat-top { display: flex; align-items: center; gap: 12px; padding: 14px 16px; background: var(--vault); color: var(--paper); }
+        .df-chat-top strong { display: block; font-family: var(--display); font-size: 15px; }
+        .df-chat-top small { display: block; font-size: 12px; color: var(--steel); margin-top: 2px; }
+        .df-avatar {
+            display: grid;
+            place-items: center;
+            flex: none;
+            width: 38px; height: 38px;
+            border-radius: 50%;
+            background: var(--brass);
+            color: var(--vault-deep);
+            font-weight: 800;
+            font-size: 13px;
+        }
+        .df-msgs {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            min-height: 300px;
+            max-height: 58vh;
+            overflow-y: auto;
+            padding: 18px 16px;
+            background: #e8eae4;
+        }
+        .df-msg {
+            max-width: 90%;
+            padding: 10px 13px;
+            border-radius: 14px;
+            font-size: 14px;
+            line-height: 1.45;
+            color: var(--ink);
+            box-shadow: 0 1px 2px rgba(0, 0, 0, .12);
+            animation: dfIn .4s ease both;
+        }
+        .df-msg.out { align-self: flex-end; background: #d9fdd3; border-bottom-right-radius: 4px; }
+        .df-msg.in { align-self: flex-start; background: #fff; border-bottom-left-radius: 4px; }
+        .df-msg.agent { align-self: flex-start; background: var(--paper); border-left: 3px solid var(--brass); }
+        .df-msg small { display: block; margin-top: 5px; font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: #7b8b85; }
+        @keyframes dfIn { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: none; } }
+        .df-chat-foot { padding: 12px 16px; border-top: 1px solid var(--line-dark); background: var(--card); font-size: 12.5px; line-height: 1.5; color: var(--ink-soft); }
+
+        /* ---- Panel del módulo ---- */
+        .df-stage { min-height: 430px; }
+        .df-panel {
+            border: 1px solid var(--line-dark);
+            border-radius: var(--r-lg);
+            background: var(--card);
+            overflow: hidden;
+            animation: dfPanel .5s ease both;
+        }
+        @keyframes dfPanel { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+        .df-panel-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--line-dark);
+            background: rgba(14, 38, 34, .035);
+        }
+        .df-panel-head h3 { font-size: 18px; font-weight: 700; letter-spacing: -.02em; }
+        .df-module {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: var(--vault);
+            color: var(--brass);
+            font-family: var(--body);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+        }
+        .df-panel-body { padding: 18px 20px 20px; }
+        .df-panel-body > * + * { margin-top: 14px; }
+        .df-note-line { font-size: 13.5px; line-height: 1.55; color: var(--ink-soft); }
+        .df-note-line b { color: var(--ink); }
+
+        /* ---- Listas y datos ---- */
+        .df-thread { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line-dark); }
+        .df-thread:last-child { border-bottom: 0; }
+        .df-thread.is-new { margin: 0 -8px; padding: 12px 8px; border-radius: 12px; background: rgba(200, 162, 74, .12); }
+        .df-face { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--vault-raise); color: var(--paper); font-size: 12px; font-weight: 700; }
+        .df-thread.is-new .df-face { background: var(--brass); color: var(--vault-deep); }
+        .df-thread-main { min-width: 0; }
+        .df-thread-main strong { display: block; font-family: var(--display); font-size: 14.5px; }
+        .df-thread-main small { display: block; font-size: 12px; color: var(--ink-soft); }
+        .df-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+        .df-tag {
+            display: inline-flex;
+            align-items: center;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-family: var(--body);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+        }
+        .tag-pedido { background: rgba(200, 162, 74, .2); color: #7d611b; }
+        .tag-consulta { background: rgba(77, 129, 171, .18); color: #35607f; }
+        .tag-reclamo { background: rgba(186, 87, 70, .16); color: #96412f; }
+        .tag-confirmacion { background: rgba(63, 143, 99, .16); color: #2f6d4a; }
+        .tag-agente { background: rgba(200, 162, 74, .2); color: #7d611b; }
+
+        .df-kv { display: grid; grid-template-columns: 160px 1fr; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line-dark); font-size: 14px; }
+        .df-kv:last-child { border-bottom: 0; }
+        .df-kv dt { color: var(--ink-soft); }
+        .df-kv dd { color: var(--ink); }
+
+        .df-table { width: 100%; min-width: 280px; border-collapse: collapse; font-size: 13.5px; }
+        .df-table th {
+            text-align: left;
+            padding: 7px 10px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            color: var(--ink-soft);
+            border-bottom: 1px solid var(--line-dark);
+        }
+        .df-table td { padding: 9px 10px; border-bottom: 1px solid var(--line-dark); color: var(--ink); }
+        .df-table tr:last-child td { border-bottom: 0; }
+        .df-table tfoot td { font-weight: 700; }
+        .df-table .num { text-align: right; white-space: nowrap; }
+        .df-scroll { overflow-x: auto; }
+        .df-row { opacity: 0; transform: translateY(5px); animation: dfRow .38s ease forwards; animation-delay: calc(var(--i, 0) * 70ms); }
+        @keyframes dfRow { to { opacity: 1; transform: none; } }
+
+        .df-order, .df-zone {
+            padding: 14px 16px;
+            border: 1px solid var(--line-dark);
+            border-radius: 14px;
+            background: var(--card);
+            margin-bottom: 10px;
+        }
+        .df-order:last-child, .df-zone:last-child { margin-bottom: 0; }
+        .df-order-top, .df-zone-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+        .df-order-top strong, .df-zone-head strong { font-family: var(--display); font-size: 15px; }
+        .df-order-items, .df-zone-head span { margin-top: 6px; font-size: 13.5px; color: var(--ink-soft); }
+        .df-state {
+            padding: 4px 11px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            transition: background .35s ease, color .35s ease;
+        }
+        .st-borrador { background: rgba(14, 38, 34, .1); color: var(--ink-soft); }
+        .st-enviado { background: rgba(200, 162, 74, .22); color: #7d611b; }
+        .st-recibido { background: rgba(63, 143, 99, .18); color: #2f6d4a; }
+        .st-pagado { background: rgba(63, 143, 99, .18); color: #2f6d4a; }
+        .st-programado { background: rgba(200, 162, 74, .22); color: #7d611b; }
+        .st-listo { background: rgba(63, 143, 99, .18); color: #2f6d4a; }
+        .df-swap { animation: dfSwap .4s ease both; }
+        @keyframes dfSwap { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+
+        .df-stops { margin: 9px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+        .df-stops li { position: relative; padding-left: 24px; font-size: 13.5px; color: var(--ink); }
+        .df-stops li::before {
+            content: counter(dfstep);
+            counter-increment: dfstep;
+            position: absolute;
+            left: 0; top: 1px;
+            display: grid;
+            place-items: center;
+            width: 18px; height: 18px;
+            border-radius: 50%;
+            background: var(--vault);
+            color: var(--brass);
+            font-size: 10.5px;
+            font-weight: 700;
+        }
+
+        .df-foot { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--line-dark); font-size: 13.5px; color: var(--ink-soft); }
+        .df-foot a { color: var(--ink); text-underline-offset: 3px; }
+
+        @media (max-width: 900px) {
+            .df-grid { grid-template-columns: 1fr; }
+            .df-chat { position: static; }
+            .df-msgs { max-height: 44vh; }
+        }
+        @media (max-width: 560px) {
+            .df-bar { padding: 11px 14px; font-size: 12.5px; }
+            .df-wrap { padding: 30px 16px 60px; }
+            .df-panel-body { padding: 16px 14px 18px; }
+            .df-panel-head { padding: 14px; }
+            .df-kv { grid-template-columns: 1fr; gap: 2px; }
+            .df-table { font-size: 12.5px; }
+            .df-table th, .df-table td { padding: 7px 6px; }
+            .df-actions .btn { flex: 1 1 100%; }
+        }
+        /* ---- Navegación del sitio ---- */
+        body { padding-top: var(--nav-h); }
+        .nav { background: var(--vault); border-bottom-color: var(--line-light); }
+        .df-bar { top: var(--nav-h); }
+        .df-chat { top: calc(var(--nav-h) + 70px); }
+
+    </style>
+</head>
+<body>
+    <header class="nav">
+        <div class="nav-in">
+            <a class="brand" href="index.html" aria-label="AstroSeec, inicio">
+                <span class="mark"><img src="LOGO_ASTROSEEC.jpeg" alt="" width="38" height="38"></span>
+                <span class="brand-name">AstroSeec</span>
+            </a>
+            <nav class="nav-links" aria-label="Principal">
+                <a href="index.html" aria-current="page">Voice</a>
+                <a href="apps.html">Apps</a>
+                <a href="servicios.html">Otros Servicios</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="df-bar">
+        <span>Demostración de Voice · Un pedido completo, paso a paso</span>
+        <a href="index.html">Volver al inicio</a>
+    </div>
+
+    <main class="df-wrap">
+        <header class="vd-head">
+            <p class="eyebrow">Demo</p>
+            <h1>Un pedido, de punta a punta</h1>
+            <p class="df-sub">El cliente escribe por WhatsApp, el agente responde y toma el pedido, el sistema consolida la compra, el cliente confirma, los proveedores despachan y el pedido llega a la puerta. Son once pasos y el recorrido se reproduce solo.</p>
+            <div class="df-actions">
+                <button class="btn btn-dark btn-sm" id="dfRestart" type="button">Reiniciar</button>
+                <button class="btn btn-outline btn-sm" id="dfSkip" type="button">Saltar al final</button>
+                <a class="btn btn-outline btn-sm" href="index.html">Ir al inicio</a>
+            </div>
+        </header>
+
+        <section class="df-progress" aria-label="Progreso del recorrido">
+            <div class="df-progress-top">
+                <span id="dfStepLabel">Paso 1 de 11</span>
+                <span>Módulo: <b id="dfModuleLabel">Bandeja</b></span>
+            </div>
+            <div class="df-progress-bar"><span id="dfProgressFill"></span></div>
+            <ol class="df-stepper" id="dfStepper"></ol>
+        </section>
+
+        <div class="df-grid">
+            <section class="df-chat" aria-label="Conversación con el cliente">
+                <div class="df-chat-top">
+                    <span class="df-avatar" aria-hidden="true">AR</span>
+                    <div>
+                        <strong>Ana Restrepo</strong>
+                        <small>WhatsApp · cliente desde 2024</small>
+                    </div>
+                </div>
+                <div class="df-msgs" id="dfMsgs" aria-live="polite"></div>
+                <p class="df-chat-foot">La conversación se reproduce sola. Reinicia el recorrido o sáltalo al final cuando quieras.</p>
+            </section>
+
+            <section class="df-stage" id="dfStage" aria-live="polite" aria-label="Módulo en trabajo"></section>
+        </div>
+
+        <p class="df-foot">Demostración con datos de ejemplo: el pedido, los precios, los proveedores y las rutas son ficticios y no se envía nada a ningún servidor. <a href="index.html">Volver al inicio</a>.</p>
+    </main>
+
+    <script src="themes/themes.js" defer></script>
+    <script src="demo-flow.js" defer></script>
+</body>
+</html>
